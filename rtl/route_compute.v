@@ -8,7 +8,6 @@ module route_compute #(
 ) (
     input [X_WIDTH-1:0] dest_x,
     input [Y_WIDTH-1:0] dest_y,
-
     output reg [2:0] route_port
 );
 
@@ -18,26 +17,17 @@ module route_compute #(
     localparam [2:0] PORT_EAST = 3'd3;
     localparam [2:0] PORT_WEST = 3'd4;
 
-always @(*) begin
-    if (dest_x < ROUTER_X) begin
-        route_port = PORT_WEST;
+    always @(*) begin
+        if(dest_x < ROUTER_X)
+            route_port = PORT_WEST;
+        else if(dest_x > ROUTER_X)
+            route_port = PORT_EAST;
+        else if(dest_y < ROUTER_Y)
+            route_port = PORT_SOUTH;
+        else if(dest_y > ROUTER_Y)
+            route_port = PORT_NORTH;
+        else
+            route_port = PORT_LOCAL;
     end
-    else if (dest_x > ROUTER_X) begin
-        route_port = PORT_EAST;
-    end //1
-    else if (dest_y < ROUTER_Y) begin
-        route_port = PORT_SOUTH;
-    end
-    else if (dest_y > ROUTER_Y) begin
-        route_port = PORT_NORTH;
-    end
-    else begin
-        route_port = PORT_LOCAL;
-    end //2
-end
 
 endmodule
-
-//NOTES :
-//1 traverse X first, then traverse Y, hence X ports are given priority until they match.
-//2 when both match, local destination port has been reached.

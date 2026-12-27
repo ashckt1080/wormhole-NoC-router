@@ -1,0 +1,43 @@
+{
+  "DESIGN_NAME": "router",
+  "DRT_THREADS": 24,
+  "VERILOG_FILES": [
+    "dir::rtl/*.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "IO_DELAY_CONSTRAINT": 20.0,
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "SYNTH_PARAMETERS": [
+    "DATA_WIDTH=32",
+    "FIFO_DEPTH=4",
+    "ROUTER_X=1",
+    "ROUTER_Y=1"
+  ],
+  "RUN_POST_GPL_DESIGN_REPAIR": true,
+  "RUN_CTS": true,
+  "RUN_POST_CTS_RESIZER_TIMING": true,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "RUN_SPEF_EXTRACTION": true,
+  "RUN_MCSTA": true,
+  "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__clkdlybuf*",
+    "sky130_fd_sc_hd__dlygate*",
+    "sky130_fd_sc_hd__dlymetal*",
+    "sky130_fd_sc_hd__buf_1"
+  ],
+  "SETUP_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "HOLD_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_SLEW_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_CAP_VIOLATION_CORNERS": [
+    "*"
+  ]
+}

@@ -1,0 +1,9 @@
+router | pipe100_r3 | 100 MHz | sky130_fd_sc_hd
+
+Netgen comparison of Magic-extracted GDS against the schematic.
+Three extraction warnings on decap and diode cells.
+Number of devices: 6875                    |Number of devices: 6875                    
+Number of nets: 7026                       |Number of nets: 7026                       
+Cell pin lists are equivalent.
+Device classes router and router are equivalent.
+Final result: Circuits match uniquely.

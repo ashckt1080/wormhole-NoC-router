@@ -1,0 +1,14 @@
+router | pipe100_r3 | 100 MHz | sky130_fd_sc_hd
+
+Final routed design, area in square micrometres
+Nonfiller cell area, µm²                         70,000.9
+Sequential area, µm²                             22,052.4
+Core area, µm²                                   98,131.6
+Die area, µm²                                    109,129
+Utilization before fill                          71.33%
+Sequential cells                                 1,035
+Buffers including clock and timing repair        3,312
+Clock buffers within that total                  240
+Routed wirelength, µm                            240,041
+Vias                                             49,083
+Global route usage                               49.66%

@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module rr_arbiter #(
     parameter N = 5
 ) (
@@ -14,22 +16,15 @@ module rr_arbiter #(
     wire [N-1:0] raw_grant;
 
     assign masked_req = mask & req;
-    assign masked_grant = masked_req & (~masked_req + 1'b1); //1
-    assign raw_grant = req & (~req + 1'b1); //2
+    assign masked_grant = masked_req & (~masked_req + 1'b1);
+    assign raw_grant = req & (~req + 1'b1);
     assign grant = (|masked_req) ? masked_grant : raw_grant;
 
-    always @ (posedge clk) begin 
-        if(rst) begin 
-            mask <= {N{1'b1}};        
-        end
-        else if (advance & |grant) begin
-            mask <= ~((grant - 1'b1) | grant); //3
-        end
+    always @(posedge clk) begin
+        if(rst)
+            mask <= {N{1'b1}};
+        else if(advance && (|grant))
+            mask <= ~((grant - 1'b1) | grant);
     end
 
 endmodule
-
-//NOTES :
-//1 find eligible winner.
-//2 find non eligible winner incase none are eligible.
-//3 update mask when advance is high and someone has been granted, else idle.
