@@ -61,6 +61,8 @@ The original router computes the route after reading the FIFO and drives each ou
 
 The 100 MHz layout passed Magic and KLayout DRC with the configured decks. Stream-out XOR found zero differences. Netgen LVS matched 6,875 devices and 7,026 nets on each side. The KLayout deck disabled the floating-metal check, and Magic reported three extraction warnings on decap and diode cells. These results cover open-source verification and do not establish foundry qualification.
 
+![Five-port router with four-slot input FIFOs, control logic, a central crossbar and registered outputs](images/routed_layout.png)
+
 ## License
 
 Original project code and documentation are available under the [MIT License](LICENSE). Third-party standard-cell and PDK materials retain their respective licenses.
